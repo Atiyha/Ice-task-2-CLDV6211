@@ -1,0 +1,52 @@
+﻿@model Kias_Kar_Kompany.Models.Manufacturer
+@{
+    ViewData["Title"] = "Edit Manufacturer";
+}
+
+<div class="mb-3">
+    <a asp-action="Index" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left me-1"></i>Back to Manufacturers
+    </a>
+</div>
+
+<div class="page-header">
+    <h2 class="fw-bold mb-0"><i class="bi bi-pencil me-2"></i>Edit Manufacturer</h2>
+</div>
+
+<div class="card">
+    <div class="card-body p-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+            <input type="hidden" asp-for="Id" />
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="Manufacturer_Name" class="form-label fw-semibold">Manufacturer Name</label>
+                    <input asp-for="Manufacturer_Name" class="form-control" />
+                    <span asp-validation-for="Manufacturer_Name" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="Manufacturer_Country" class="form-label fw-semibold">
+                        Country <small class="text-muted fw-normal">(optional)</small>
+                    </label>
+                    <input asp-for="Manufacturer_Country" class="form-control" />
+                    <span asp-validation-for="Manufacturer_Country" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-circle me-1"></i>Save Changes
+                </button>
+                <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

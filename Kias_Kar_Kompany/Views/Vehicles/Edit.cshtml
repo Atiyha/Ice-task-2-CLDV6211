@@ -1,0 +1,80 @@
+﻿@model Kias_Kar_Kompany.Models.Vehicle
+@{
+    ViewData["Title"] = "Edit Vehicle";
+}
+
+<div class="mb-3">
+    <a asp-action="Index" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left me-1"></i>Back to Vehicles
+    </a>
+</div>
+
+<div class="page-header">
+    <h2 class="fw-bold mb-0"><i class="bi bi-pencil me-2"></i>Edit Vehicle</h2>
+</div>
+
+<div class="card">
+    <div class="card-body p-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+            <input type="hidden" asp-for="VehicleId" />
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="VehicleName" class="form-label fw-semibold">Vehicle Name</label>
+                    <input asp-for="VehicleName" class="form-control" />
+                    <span asp-validation-for="VehicleName" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="VehicleModel" class="form-label fw-semibold">Model</label>
+                    <input asp-for="VehicleModel" class="form-control" />
+                    <span asp-validation-for="VehicleModel" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="VehiclePrice" class="form-label fw-semibold">Price (R)</label>
+                    <div class="input-group">
+                        <span class="input-group-text">R</span>
+                        <input asp-for="VehiclePrice" class="form-control" type="number" />
+                    </div>
+                    <span asp-validation-for="VehiclePrice" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="VehicleType" class="form-label fw-semibold">Vehicle Type</label>
+                    <select asp-for="VehicleType" asp-items="ViewBag.VehicleTypes" class="form-select">
+                        <option value="">-- Select Type --</option>
+                    </select>
+                    <span asp-validation-for="VehicleType" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Manufacturer</label>
+                    <select name="ManufacturerId" asp-items="ViewBag.ManufacturerId" class="form-select">
+                        <option value="">-- Select Manufacturer --</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="VehicleImageURL" class="form-label fw-semibold">Image URL <small class="text-muted fw-normal">(optional)</small></label>
+                    <input asp-for="VehicleImageURL" class="form-control" />
+                    <span asp-validation-for="VehicleImageURL" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-circle me-1"></i>Save Changes
+                </button>
+                <a asp-action="Details" asp-route-id="@Model.VehicleId" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
